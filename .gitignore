@@ -1,3 +1,8 @@
-*.md
+docs/
 run_tests.py
 !requirements_analysis.md
+/FileStorageTest
+build/
+/testcases
+*.out
+/test_output
