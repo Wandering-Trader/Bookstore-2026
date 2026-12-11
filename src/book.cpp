@@ -187,7 +187,7 @@ long long BookManager::buy(const std::string &isbn, int quantity)
     if(!getBookByISBN(book,off,isbn))
         throw std::string("Invalid : no such book");
     int offStock = getOptionalValue(bStock.find(isbn));
-    int stock;
+    long long stock;
     Stock.read(stock,offStock);
     if(stock < quantity)
         throw std::string("Invalid : book stock not enough");
@@ -201,7 +201,7 @@ void BookManager::import(const int &off, int quantity)
     Book book;
     getBookByOff(book,off);
     int offStock = getOptionalValue(bStock.find(book.isbn));
-    int stock;
+    long long stock;
     Stock.read(stock,offStock);
     stock += quantity;
     Stock.update(stock,offStock);
@@ -225,12 +225,12 @@ void getKeys(const Keyword& keyword, std::vector<std::string> &keys)
     }
 }
 
-void printBook(const Book &book,int stock)
+void printBook(const Book &book,long long stock)
 {
     std::cout << book.isbn << "\t" << book.bookname << "\t" << book.author << "\t" << book.keyword << "\t" << std::fixed << std::setprecision(2) << book.price100 / 100.0 << "\t" << stock << "\n";
 }
 
-void printBook(const BookFile &bookFile, int stock)
+void printBook(const BookFile &bookFile, long long stock)
 {
     std::cout << bookFile.isbn << "\t" << bookFile.bookname << "\t" << bookFile.author << "\t" << bookFile.keyword << "\t" << std::fixed << std::setprecision(2) << bookFile.price100 / 100.0 << "\t" << stock << "\n";
 }

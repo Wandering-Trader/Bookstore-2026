@@ -126,14 +126,14 @@ struct BookRef
     }
 };
 
-void printBook(const BookFile& bookFile, int stock);
+void printBook(const BookFile& bookFile, long long stock);
 int getOptionalValue(const std::optional<int>& opt);
 
 class BookManager
 {
 private:
     MemoryRiver<BookFile> M;
-    MemoryRiver<int> Stock;
+    MemoryRiver<long long> Stock;
     // map : isbn to offset(int)
     BlockList<21> bISBN;
     // map : bookname to (isbn,off)
@@ -159,7 +159,7 @@ private:
             BookFile bookFile;
             A.M.read(bookFile,off);
             int offset = getOptionalValue(A.bStock.find(bookFile.isbn));
-            int stock;
+            long long stock;
             A.Stock.read(stock,offset);
             printBook(bookFile,stock);
         }
@@ -184,5 +184,4 @@ public:
 };
 
 void getKeys(const Keyword& keyword,std::vector<std::string>& keys);
-void printBook(const Book& book, int stock);
 // 我们相信它有值，如果没有值，抛出异常

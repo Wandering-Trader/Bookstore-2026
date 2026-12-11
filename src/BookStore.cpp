@@ -12,18 +12,23 @@ void BookStore::run()
     std::string line;
     std::vector<std::string> tokens;
     while(getline(std::cin,line))
-    {
-        tokens.clear();
-        if(!Tokenize(line,tokens))
-        {
-            std::cout << "Invalid\n";
-            continue;
-        }
-        // blank line
-        if(tokens.empty())
-            continue;
+    {   
         try
         {
+            for(auto& c:line)
+            {
+                if(!(c == ' ' || (c >= 0x21 && c <= 0x7E)))
+                    throw std::string("Invalid : unidentified character\n");
+            }
+            tokens.clear();
+            if(!Tokenize(line,tokens))
+            {
+                std::cout << "Invalid\n";
+                continue;
+            }
+            // blank line
+            if(tokens.empty())
+                continue;
             execute(tokens);
         }
         catch(const std::string& s) { std::cout << "Invalid\n"; }
